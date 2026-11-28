@@ -14,6 +14,10 @@ on:
 permissions:
   contents: write
 
+defaults:
+  run:
+    shell: bash
+
 jobs:
   build-pkg:
     runs-on: ubuntu-latest
@@ -25,13 +29,10 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - name: Resolve release version & tag
         id: meta
         run: |
-          git config --global --add safe.directory "$GITHUB_WORKSPACE"
           if [[ "${GITHUB_REF_TYPE:-}" == "tag" ]]; then
             TAG="${GITHUB_REF_NAME}"
           elif [[ -n "${{ inputs.tag }}" ]]; then
@@ -48,7 +49,7 @@ jobs:
       - name: Install Qt6 & build dependencies
         run: |
           pacman -Syu --noconfirm --needed \
-            cmake ninja pkgconf jq git \
+            cmake ninja pkgconf jq \
             qt6-base qt6-declarative qt6-svg systemd-libs
 
       - name: Build Arch x86_64 package via makepkg (includes ctest)
@@ -59,8 +60,9 @@ jobs:
           rm -rf /tmp/pkgbuild "$GITHUB_WORKSPACE/release-artifacts"
           mkdir -p /tmp/pkgbuild "$GITHUB_WORKSPACE/release-artifacts"
 
-          git archive --format=tar.gz --prefix="keel-${VERSION}/" \
-            -o "/tmp/pkgbuild/keel-${VERSION}.tar.gz" HEAD
+          tar --exclude='./.git' --exclude='./release-artifacts' \
+            --transform="s|^\.|keel-${VERSION}|" \
+            -czf "/tmp/pkgbuild/keel-${VERSION}.tar.gz" .
 
           cp packaging/PKGBUILD packaging/keel.install /tmp/pkgbuild/
           sed -i -E "s|^pkgver=.*|pkgver=${VERSION}|" /tmp/pkgbuild/PKGBUILD
@@ -111,11 +113,12 @@ jobs:
       - name: Create or update GitHub Release with prebuilt Arch package
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
           TAG: ${{ needs.build-pkg.outputs.tag }}
           VERSION: ${{ needs.build-pkg.outputs.version }}
         run: |
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" release-artifacts/* --clobber
+          if gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
+            gh release upload "$TAG" --repo "$REPO" release-artifacts/* --clobber
           else
             python3 - "$VERSION" > release-notes.md <<'PY'
           import sys
@@ -134,7 +137,7 @@ jobs:
 
           Verify checksums against `SHA256SUMS` before installing if desired.""".replace("\n          ", "\n"))
           PY
-            gh release create "$TAG" release-artifacts/* \
+            gh release create "$TAG" --repo "$REPO" release-artifacts/* \
               --title "${TAG} — Keel · 龙骨" \
               --notes-file release-notes.md
           fi
