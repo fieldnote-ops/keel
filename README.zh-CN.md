@@ -51,19 +51,24 @@
 
 ## 快速安装
 
-### 依赖准备（Arch Linux / Omarchy 4.5）
+### 方式一：预编译 Arch Linux `x86_64` 包（最快，免编译）
+
+直接安装 GitHub Actions 官方 Arch 容器编译并经过 `ctest` 与 `pacman -U` 验证的二进制包（附带 `SHA256SUMS`）：
 
 ```bash
-sudo pacman -S --needed cmake ninja pkgconf qt6-base qt6-declarative qt6-svg systemd-libs
-# 可选运行时工具（解锁按需采样、包缓存修剪与外置盘安全断电）：
-sudo pacman -S --needed perf bpftrace pacman-contrib udisks2
+sudo pacman -U https://github.com/fieldnote-ops/keel/releases/latest/download/keel-x86_64.pkg.tar.zst
+# 可选 — 安装并启用 Omarchy 4.5 顶栏插件：
+omarchy plugin add https://github.com/fieldnote-ops/keel-bar.git --enable
 ```
 
-### 方式一：用户态一键编译安装（推荐，零系统目录侵入）
+*(可选运行时工具，用于解锁按需火焰图采样、包缓存修剪与外置盘安全断电：`sudo pacman -S --needed perf bpftrace pacman-contrib udisks2`。)*
+
+### 方式二：用户态源码一键编译安装（零系统目录侵入）
 
 仅安装至 `~/.local/` 与 `~/.config/omarchy/plugins/io.github.fieldnote-ops.keel/`，绝不修改 `/usr/share/omarchy`：
 
 ```bash
+sudo pacman -S --needed cmake ninja pkgconf qt6-base qt6-declarative qt6-svg systemd-libs
 git clone https://github.com/fieldnote-ops/keel.git
 cd keel
 ./scripts/install.sh
@@ -75,7 +80,7 @@ cd keel
 ./scripts/uninstall.sh
 ```
 
-### 方式二：Arch 打包安装（`makepkg`）
+### 方式三：本地 Arch 打包安装（`makepkg`）
 
 ```bash
 cd packaging

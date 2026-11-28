@@ -3,6 +3,15 @@
 All notable changes to **Keel (龙骨)** are documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [0.1.1] - 2026-11-28
+
+### Added
+- **Automated Prebuilt Arch Linux (`x86_64`) Releases**: GitHub Actions release workflow builds, `ctest`-verifies, `pacman -U`-tests, and publishes `keel-x86_64.pkg.tar.zst` + `SHA256SUMS` for instant one-line installation without local compilation.
+
+### Security & Hardening
+- Hardened the Omarchy bar widget (`BarWidget.qml`) to match the Omarchy Plugin Marketplace security baseline: removed `/tmp` fallback when `XDG_RUNTIME_DIR` is unset, replaced dynamic command string concatenation in `launchKeel()` with a static allowlist, and added `Process` exec-failure guarding for missing binaries.
+- Added `options=('!debug')` to `packaging/PKGBUILD` for lean Arch binary packages and linked the standalone companion plugin repo (`fieldnote-ops/keel-bar`).
+
 ## [0.1.0] - 2026-11-28
 
 ### Added

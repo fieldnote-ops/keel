@@ -1,11 +1,12 @@
 # Maintainer: fieldnote-ops <lchysh@foxmail.com>
 pkgname=keel
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
-pkgdesc='Zero-tax native system steward, entity locator, profiler, peripheral & Btrfs curator for Omarchy'
+pkgdesc='Zero-daemon C++20/Qt6 Linux diagnostics workbench: PSI stalls, flame-graph profiler, port/cgroup tracer, USB4/NVMe audit, Btrfs reclaim & JSON CLI'
 arch=('x86_64' 'aarch64')
 url='https://github.com/fieldnote-ops/keel'
 license=('MIT')
+options=('!debug')
 depends=(
   'qt6-base'
   'qt6-declarative'

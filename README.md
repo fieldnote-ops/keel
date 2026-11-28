@@ -67,19 +67,24 @@ Most Linux "system managers" either run bloated background daemons that burn bat
 
 ## Installation
 
-### Prerequisites (Arch Linux / Omarchy 4.5)
+### Option 1: Prebuilt Arch Linux `x86_64` Package (Fastest — No Compilation)
+
+Install the prebuilt native workbench + headless CLI directly from [GitHub Releases](https://github.com/fieldnote-ops/keel/releases/latest) (built and `ctest`-verified in Arch Linux CI, with `SHA256SUMS`), then optionally enable the Omarchy 4.5 bar plugin:
 
 ```bash
-sudo pacman -S --needed cmake ninja pkgconf qt6-base qt6-declarative qt6-svg systemd-libs
-# Optional runtime tools (unlock on-demand profiling, cache pruning, safe eject):
-sudo pacman -S --needed perf bpftrace pacman-contrib udisks2
+sudo pacman -U https://github.com/fieldnote-ops/keel/releases/latest/download/keel-x86_64.pkg.tar.zst
+# Optional — install & enable the Omarchy 4.5 bar widget plugin:
+omarchy plugin add https://github.com/fieldnote-ops/keel-bar.git --enable
 ```
 
-### Option 1: Build & Install in User-Space (Recommended)
+*(Optional runtime tools for on-demand profiling, package cache pruning, and safe external drive eject: `sudo pacman -S --needed perf bpftrace pacman-contrib udisks2`.)*
+
+### Option 2: Build & Install in User-Space from Source
 
 Never touches `/usr/share/omarchy` or system directories; installs `~/.local/bin/keel`, desktop launcher, icon, bundled AI agent skill, and the optional Omarchy bar widget (`io.github.fieldnote-ops.keel`):
 
 ```bash
+sudo pacman -S --needed cmake ninja pkgconf qt6-base qt6-declarative qt6-svg systemd-libs
 git clone https://github.com/fieldnote-ops/keel.git
 cd keel
 ./scripts/install.sh
@@ -91,7 +96,7 @@ To uninstall completely and revert `shell.json`:
 ./scripts/uninstall.sh
 ```
 
-### Option 2: Arch Package (`makepkg`)
+### Option 3: Build Arch Package Locally (`makepkg`)
 
 ```bash
 cd packaging

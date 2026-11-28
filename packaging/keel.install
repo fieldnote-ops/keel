@@ -4,11 +4,10 @@ post_install() {
   • Launch GUI workbench: keel  (or search "Keel" / "龙骨" in your launcher)
   • Install bundled AI agent skill:
       keel skill install
-  • Optional — enable the Omarchy 4.5 bar posture widget:
-      mkdir -p ~/.config/omarchy/plugins/io.github.fieldnote-ops.keel
-      cp -a /usr/share/keel/plugin/. ~/.config/omarchy/plugins/io.github.fieldnote-ops.keel/
-      omarchy plugin validate ~/.config/omarchy/plugins/io.github.fieldnote-ops.keel
-      omarchy plugin enable io.github.fieldnote-ops.keel
+  • Optional — install & enable the Omarchy 4.5 bar widget plugin:
+      omarchy plugin add https://github.com/fieldnote-ops/keel-bar.git --enable
+    (Or copy the bundled copy from /usr/share/keel/plugin/ into
+     ~/.config/omarchy/plugins/io.github.fieldnote-ops.keel/)
 MSG
 }
 

@@ -1,0 +1,140 @@
+name: Release Arch Package
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to publish assets to (e.g. v0.1.1; defaults to current CMake version)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  build-pkg:
+    runs-on: ubuntu-latest
+    container:
+      image: archlinux:base-devel
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+      tag: ${{ steps.meta.outputs.tag }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Resolve release version & tag
+        id: meta
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          if [[ "${GITHUB_REF_TYPE:-}" == "tag" ]]; then
+            TAG="${GITHUB_REF_NAME}"
+          elif [[ -n "${{ inputs.tag }}" ]]; then
+            TAG="${{ inputs.tag }}"
+          else
+            VER=$(sed -nE 's/^project\(keel VERSION ([0-9.]+).*/\1/p' CMakeLists.txt | head -n1)
+            TAG="v${VER}"
+          fi
+          VERSION="${TAG#v}"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "Resolved TAG=${TAG} VERSION=${VERSION}"
+
+      - name: Install Qt6 & build dependencies
+        run: |
+          pacman -Syu --noconfirm --needed \
+            cmake ninja pkgconf jq git \
+            qt6-base qt6-declarative qt6-svg systemd-libs
+
+      - name: Build Arch x86_64 package via makepkg (includes ctest)
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          id -u builder >/dev/null 2>&1 || useradd -m builder
+          rm -rf /tmp/pkgbuild "$GITHUB_WORKSPACE/release-artifacts"
+          mkdir -p /tmp/pkgbuild "$GITHUB_WORKSPACE/release-artifacts"
+
+          git archive --format=tar.gz --prefix="keel-${VERSION}/" \
+            -o "/tmp/pkgbuild/keel-${VERSION}.tar.gz" HEAD
+
+          cp packaging/PKGBUILD packaging/keel.install /tmp/pkgbuild/
+          sed -i -E "s|^pkgver=.*|pkgver=${VERSION}|" /tmp/pkgbuild/PKGBUILD
+          sed -i -E 's|^source=.*|source=("keel-${pkgver}.tar.gz")|' /tmp/pkgbuild/PKGBUILD
+          sed -i -E "s|^sha256sums=.*|sha256sums=('SKIP')|" /tmp/pkgbuild/PKGBUILD
+          chown -R builder:builder /tmp/pkgbuild
+
+          su - builder -c "cd /tmp/pkgbuild && makepkg -f --noconfirm"
+
+          PKG_FILE=$(ls /tmp/pkgbuild/keel-${VERSION}-*-x86_64.pkg.tar.zst | head -n1)
+          test -f "$PKG_FILE"
+          PKG_BASE=$(basename "$PKG_FILE")
+
+          cp "$PKG_FILE" "$GITHUB_WORKSPACE/release-artifacts/${PKG_BASE}"
+          cp "$PKG_FILE" "$GITHUB_WORKSPACE/release-artifacts/keel-x86_64.pkg.tar.zst"
+
+          echo "=== Verify pacman -U on stable filename ==="
+          pacman -U --noconfirm "$GITHUB_WORKSPACE/release-artifacts/keel-x86_64.pkg.tar.zst"
+          test -x /usr/bin/keel
+          test -f /usr/share/applications/keel.desktop
+          test -f /usr/share/icons/hicolor/scalable/apps/keel.svg
+          test -f /usr/share/licenses/keel/LICENSE
+          test -f /usr/share/keel/plugin/manifest.json
+          /usr/bin/keel --version
+          /usr/bin/keel status --json
+
+          (cd "$GITHUB_WORKSPACE/release-artifacts" && sha256sum "${PKG_BASE}" keel-x86_64.pkg.tar.zst > SHA256SUMS)
+          cat "$GITHUB_WORKSPACE/release-artifacts/SHA256SUMS"
+          ls -lh "$GITHUB_WORKSPACE/release-artifacts"
+
+      - name: Upload built package artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: keel-arch-x86_64
+          path: release-artifacts/*
+          retention-days: 7
+
+  publish-release:
+    needs: build-pkg
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download built package artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: keel-arch-x86_64
+          path: release-artifacts
+
+      - name: Create or update GitHub Release with prebuilt Arch package
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ needs.build-pkg.outputs.tag }}
+          VERSION: ${{ needs.build-pkg.outputs.version }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" release-artifacts/* --clobber
+          else
+            python3 - "$VERSION" > release-notes.md <<'PY'
+          import sys
+          ver = sys.argv[1]
+          print(f"""Prebuilt Arch Linux `x86_64` package and source release for **Keel · 龙骨 {ver}**.
+
+          ### Quick Install (Arch Linux / Omarchy 4.5 — `x86_64`)
+
+          ```bash
+          # 1. Install prebuilt native workbench + headless CLI (no compilation needed)
+          sudo pacman -U https://github.com/fieldnote-ops/keel/releases/latest/download/keel-x86_64.pkg.tar.zst
+
+          # 2. Optional — install & enable the Omarchy 4.5 bar widget plugin
+          omarchy plugin add https://github.com/fieldnote-ops/keel-bar.git --enable
+          ```
+
+          Verify checksums against `SHA256SUMS` before installing if desired.""".replace("\n          ", "\n"))
+          PY
+            gh release create "$TAG" release-artifacts/* \
+              --title "${TAG} — Keel · 龙骨" \
+              --notes-file release-notes.md
+          fi

@@ -2,20 +2,20 @@
   "schemaVersion": 1,
   "id": "io.github.fieldnote-ops.keel",
   "name": "Keel",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": "fieldnote-ops",
   "license": "MIT",
   "homepage": "https://github.com/fieldnote-ops/keel",
-  "description": "Zero-tax system posture mark and quick headroom popup for Keel (龙骨).",
+  "description": "Zero-daemon C++20/Qt6 Linux diagnostics workbench & bar popup: PSI stalls, flame-graph profiler (perf/eBPF), port/cgroup tracer, USB4/NVMe audit, Btrfs reclaim & JSON CLI.",
   "kinds": ["bar-widget"],
   "entryPoints": {
     "barWidget": "BarWidget.qml"
   },
   "barWidget": {
     "displayName": "Keel",
-    "description": "Quiet system posture indicator; click for live headroom card or right-click to open Keel workbench.",
+    "description": "Quiet posture mark for Keel — click for live headroom & quick jumps to Flame Graph Trace, Entities, or Btrfs Reclaim; right-click opens the full workbench.",
     "category": "System",
-    "aliases": ["keel", "system", "steward", "health", "monitor", "龙骨", "系统", "管家", "硬件"],
+    "aliases": ["keel", "psi", "flamegraph", "profiler", "perf", "ebpf", "btrfs", "usb4", "nvme", "port", "system", "steward", "diagnostics", "龙骨", "火焰图", "系统", "硬件"],
     "allowMultiple": false,
     "defaultSection": "right",
     "defaults": {
