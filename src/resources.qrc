@@ -1,0 +1,18 @@
+<RCC>
+  <qresource prefix="/">
+    <file alias="keel.svg">../share/keel.svg</file>
+    <file>qml/Main.qml</file>
+    <file>qml/KeelScrollBar.qml</file>
+    <file>qml/PillButton.qml</file>
+    <file>qml/SearchBox.qml</file>
+    <file>qml/PulsePage.qml</file>
+    <file>qml/EntitiesPage.qml</file>
+    <file>qml/TracePage.qml</file>
+    <file>qml/SiliconPage.qml</file>
+    <file>qml/ReclaimPage.qml</file>
+    <file>qml/AtlasPage.qml</file>
+    <file>qml/XRayDrawer.qml</file>
+    <file>i18n/en.json</file>
+    <file>i18n/zh-CN.json</file>
+  </qresource>
+</RCC>

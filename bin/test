@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+APP_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+BUILD_DIR="$("$APP_DIR/bin/build" | tail -n1)"
+QT_QPA_PLATFORM=offscreen QT_FORCE_STDERR_LOGGING=1 ctest --test-dir "$BUILD_DIR" --output-on-failure --no-tests=error "$@"

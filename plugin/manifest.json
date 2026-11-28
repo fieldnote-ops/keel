@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.fieldnote-ops.keel",
+  "name": "Keel",
+  "version": "0.1.0",
+  "author": "fieldnote-ops",
+  "license": "MIT",
+  "homepage": "https://github.com/fieldnote-ops/keel",
+  "description": "Zero-tax system posture mark and quick popup for Keel (龙骨).",
+  "kinds": ["bar-widget"],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Keel",
+    "description": "Quiet system posture indicator; click for live headroom card or right-click to open Keel workbench.",
+    "category": "System",
+    "aliases": ["keel", "system", "steward", "health", "monitor", "龙骨", "系统", "管家", "硬件"],
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {
+      "refreshSec": 30,
+      "glyph": "󰘚"
+    },
+    "schema": [
+      {
+        "key": "refreshSec",
+        "type": "integer",
+        "label": "Refresh seconds",
+        "description": "Fallback probe interval when the Keel workbench window is closed.",
+        "min": 10,
+        "max": 300,
+        "step": 5,
+        "defaultValue": 30
+      },
+      {
+        "key": "glyph",
+        "type": "string",
+        "label": "Bar glyph",
+        "description": "Nerd Font glyph or symbol shown in the bar.",
+        "defaultValue": "󰘚"
+      }
+    ]
+  }
+}

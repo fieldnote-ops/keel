@@ -1,0 +1,17 @@
+{
+  "title": "Keel · System Posture",
+  "nominal": "Nominal",
+  "watch": "Watch",
+  "action": "Action",
+  "waiting": "Sampling posture…",
+  "binary_missing": "`keel` binary not found in PATH — install Keel first.",
+  "cpu_psi": "CPU · PSI",
+  "memory": "Available RAM",
+  "storage": "Root Storage",
+  "power_thermal": "Power · Thermal",
+  "open_workbench": "Open Workbench",
+  "open_entities": "Entities",
+  "open_trace": "Trace",
+  "open_reclaim": "Reclaim",
+  "tooltip_fmt": "Keel · %1 · %2"
+}

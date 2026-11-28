@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    container:
+      image: archlinux:base-devel
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Qt6 & build dependencies
+        run: |
+          pacman -Syu --noconfirm --needed \
+            cmake ninja pkgconf jq \
+            qt6-base qt6-declarative qt6-svg systemd-libs
+
+      - name: Check repository hygiene (no symlinks, valid plugin manifest)
+        run: |
+          test -z "$(find . -name .git -prune -o -type l -print)"
+          jq -e '.schemaVersion == 1 and (.id | length > 0) and (.kinds | index("bar-widget") != null) and (.entryPoints.barWidget | length > 0)' plugin/manifest.json >/dev/null
+          test -f "plugin/$(jq -r '.entryPoints.barWidget' plugin/manifest.json)"
+
+      - name: Lint QML views
+        run: |
+          /usr/lib/qt6/bin/qmllint --unqualified disable src/qml/*.qml
+
+      - name: Build Release binary & tests
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+          cmake --build build -j"$(nproc)"
+
+      - name: Run offscreen unit, i18n parity & multi-geometry UI tests
+        run: |
+          QT_QPA_PLATFORM=offscreen QT_FORCE_STDERR_LOGGING=1 \
+            ctest --test-dir build --output-on-failure --no-tests=error
+
+      - name: Verify staged install tree
+        run: |
+          DESTDIR=/tmp/keel-stage cmake --install build --prefix /usr
+          test -x /tmp/keel-stage/usr/bin/keel
+          test -f /tmp/keel-stage/usr/share/applications/keel.desktop
+          test -f /tmp/keel-stage/usr/share/icons/hicolor/scalable/apps/keel.svg
+          test -f /tmp/keel-stage/usr/share/keel/plugin/manifest.json
+          /tmp/keel-stage/usr/bin/keel --version
+          /tmp/keel-stage/usr/bin/keel status --json

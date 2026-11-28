@@ -1,0 +1,26 @@
+# Build outputs
+build/
+out/
+dist/
+.cache/
+*.o
+*.a
+*.so
+CMakeUserPresets.json
+compile_commands.json
+
+# Packaging artifacts
+packaging/src/
+packaging/pkg/
+packaging/*.pkg.tar.*
+packaging/*.tar.gz
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+*.bak
+.vscode/
+.idea/

@@ -1,0 +1,27 @@
+name: Bug Report
+description: Report a rendering, telemetry, hardware probe, or CLI issue in Keel
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Concise description of the issue and expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open Keel at 700x860 split tile
+        2. Switch to [4] Silicon & Bus
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Environment & `keel status --json`
+      description: Paste `keel --version`, theme/language, and `keel status --json` (redact any personal paths if needed).
+      render: json

@@ -1,0 +1,45 @@
+# Maintainer: fieldnote-ops <lchysh@foxmail.com>
+pkgname=keel
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Zero-tax native system steward, entity locator, profiler, peripheral & Btrfs curator for Omarchy'
+arch=('x86_64' 'aarch64')
+url='https://github.com/fieldnote-ops/keel'
+license=('MIT')
+depends=(
+  'qt6-base'
+  'qt6-declarative'
+  'qt6-svg'
+  'systemd-libs'
+)
+makedepends=(
+  'cmake'
+  'ninja'
+  'pkgconf'
+)
+optdepends=(
+  'perf: On-CPU call-stack profiling in [3] Trace'
+  'bpftrace: Off-CPU blocking eBPF profiling in [3] Trace'
+  'pacman-contrib: Safe pacman package cache pruning (paccache) in [5] Reclaim'
+  'udisks2: Safe eject & power-off for external USB4/NVMe drives in [4B] Peripherals'
+)
+install=keel.install
+source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+  cmake -S "${srcdir}/${pkgname}-${pkgver}" -B "${srcdir}/build" \
+    -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=/usr
+  cmake --build "${srcdir}/build"
+}
+
+check() {
+  QT_QPA_PLATFORM=offscreen QT_FORCE_STDERR_LOGGING=1 \
+    ctest --test-dir "${srcdir}/build" --output-on-failure
+}
+
+package() {
+  DESTDIR="${pkgdir}" cmake --install "${srcdir}/build"
+}

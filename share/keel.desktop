@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=Keel
+Name[zh_CN]=龙骨 Keel
+GenericName=System Steward & Telemetry Workbench
+GenericName[zh_CN]=系统管家与内核观测台
+Comment=Zero-tax OS telemetry, entity locator, profiler, peripheral governance, and storage curator for Omarchy
+Comment[zh_CN]=面向 Omarchy 的零常驻开销系统指标、进程服务寻踪、性能剖析、外设健康与空间清源工作台
+Exec=keel
+Icon=keel
+Terminal=false
+Categories=System;Monitor;Utility;
+Keywords=system;monitor;process;service;systemd;nvme;battery;usb;flamegraph;reclaim;系统;进程;服务;硬件;清理;外设;
+StartupWMClass=keel

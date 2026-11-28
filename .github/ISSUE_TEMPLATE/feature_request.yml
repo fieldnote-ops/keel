@@ -1,0 +1,18 @@
+name: Feature Request
+description: Propose a zero-tax telemetry, profiling, hardware, or UX refinement
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / Workflow
+      description: What Linux or Omarchy engineering task is currently slow, unclear, or missing?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Design
+      description: How does it stay zero-background-tax, non-invasive, and keyboard/CLI-first?
+    validations:
+      required: true

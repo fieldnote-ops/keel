@@ -1,0 +1,17 @@
+{
+  "title": "龙骨 Keel · 系统脉象",
+  "nominal": "稳态",
+  "watch": "关注",
+  "action": "处置",
+  "waiting": "正在读取内核脉象…",
+  "binary_missing": "未在 PATH 中检测到 `keel` 主程序，请先安装 Keel。",
+  "cpu_psi": "算力 · 压力停顿",
+  "memory": "可用内存",
+  "storage": "根分区余量",
+  "power_thermal": "功耗 · 温控",
+  "open_workbench": "打开龙骨工作台",
+  "open_entities": "寻踪",
+  "open_trace": "剖析",
+  "open_reclaim": "清源",
+  "tooltip_fmt": "龙骨 Keel · %1 · %2"
+}
