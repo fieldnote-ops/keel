@@ -1,38 +1,58 @@
 <div align="center">
   <img src="share/keel.svg" width="76" height="76" alt="Keel 龙骨徽标" />
   <h1>Keel · 龙骨</h1>
-  <p><strong>面向 Omarchy 4.5 的零常驻开销原生系统管家、进程服务寻踪器、内核火焰图剖析台、外设热插拔治理中心、Btrfs 清源与活体内核手记。</strong></p>
+  <p><strong>面向 Omarchy 4.5 的零常驻 C++20/Qt6 原生 Linux 深度诊断工作台 — 集 PSI 压力停顿、交互式内核火焰图剖析（<code>perf</code> / <code>eBPF</code>）、端口与 Cgroup 寻踪、USB4/NVMe 链路排雷、Btrfs 安全清源与毫秒级 AI Agent JSON CLI 于一体。</strong></p>
   <p>
     <a href="https://github.com/fieldnote-ops/keel/actions/workflows/ci.yml"><img src="https://github.com/fieldnote-ops/keel/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+    <a href="https://github.com/fieldnote-ops/keel/releases/latest"><img src="https://img.shields.io/github/v/release/fieldnote-ops/keel?color=9ece6a" alt="最新版本" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License" /></a>
     <img src="https://img.shields.io/badge/C%2B%2B20-Qt6%20Quick-7aa2f7.svg" alt="C++20 Qt6 Quick" />
-    <img src="https://img.shields.io/badge/Omarchy-4.5%20Quattro-9ece6a.svg" alt="Omarchy 4.5" />
+    <img src="https://img.shields.io/badge/%E5%85%B3%E7%AA%97%E5%90%8E%E5%8F%B0-0%20MB%20%C2%B7%200%20%E5%AE%88%E6%8A%A4%E8%BF%9B%E7%A8%8B-9ece6a.svg" alt="关窗 0 MB" />
+    <img src="https://img.shields.io/badge/Omarchy-4.5%20Quattro-bb9af7.svg" alt="Omarchy 4.5" />
   </p>
-  <p><a href="README.md">English</a> · <strong>简体中文</strong></p>
+  <p><a href="README.md">English</a> · <strong>简体中文</strong> · <a href="#快速安装">两行命令安装</a> · <a href="https://github.com/fieldnote-ops/keel-bar">Omarchy 顶栏插件</a></p>
 </div>
 
 ---
 
 <p align="center">
-  <img src="docs/assets/pulse-dark-full.png" alt="Keel 1 · 脉象与格物透视抽屉（Tokyo Night）" width="100%" />
+  <img src="docs/assets/pulse-dark-full.png" alt="Keel 1 · 脉象与格物透视抽屉（Tokyo Night 深色）" width="100%" />
 </p>
 
 <p align="center">
-  <img src="docs/assets/pulse-light-split.png" alt="Keel 1 · 脉象 700x860 Hyprland 分屏（Vellum 浅色）" width="49%" />
-  <img src="docs/assets/silicon-light-split.png" alt="Keel 4A · 核心硅片 700x860 Hyprland 分屏（Vellum 浅色）" width="49%" />
+  <img src="docs/assets/trace-dark-split.png" alt="Keel 3 · 剖析 — 零权限内核等待通道火焰图与 perf/eBPF 采样（700x860 分屏）" width="49%" />
+  <img src="docs/assets/peripherals-dark-split.png" alt="Keel 4B · 外设拓扑、USB4 链路排雷与 AF_NETLINK 热插拔黑匣子（700x860 分屏）" width="49%" />
 </p>
 
-## 设计哲学：为什么造「龙骨」？
+<details>
+<summary><strong>更多实机截图（Vellum 浅色英文双栏 · 寻踪 · 核心硅片 · 清源透视镜 · 520×420 极窄窗）</strong></summary>
+<br/>
+<p align="center">
+  <img src="docs/assets/hero-en.png" alt="Keel 英文双栏展示（1 · Pulse PSI + 3 · Trace Flame Graph）" width="100%" />
+</p>
+<p align="center">
+  <img src="docs/assets/entities-dark-split.png" alt="2 · 寻踪 Entities（700x860 分屏）" width="49%" />
+  <img src="docs/assets/silicon-light-split.png" alt="4A · 核心硅片（Vellum 浅色 700x860）" width="49%" />
+</p>
+<p align="center">
+  <img src="docs/assets/reclaim-dark-full.png" alt="5 · 清源与目录透视镜（1280x820）" width="100%" />
+</p>
+<p align="center">
+  <img src="docs/assets/compact-520-light.png" alt="520x420 极窄平铺窗自适应" width="56%" />
+</p>
+</details>
 
-传统桌面「系统管家」常常在后台常驻吃电守护进程、用「跑分/一键加速」毁掉 Linux 宝贵的页缓存，或把原始 `/proc` 数据堆成难以定位根因的杂乱表格。
+## 为什么造「龙骨」（而不是在顶栏叠 6 个轮询插件）？
 
-**Keel（`keel` 主程序 + 可选顶栏微标 `io.github.fieldnote-ops.keel`）坚守五条工程铁律：**
+传统桌面「系统管家」常常在后台养着耗电守护进程，或者逼用户在顶栏同时装 6 个彼此轮询的 Quickshell 小插件（监控、端口、崩溃、磁盘、外设各自起定时器），甚至提供毁掉 Linux 页缓存的伪「一键加速」。
 
-1. **关闭即零耗（Zero Background Tax）** — 关闭窗口后后台 **`0 MB` RSS / `0.00%` CPU**，不装常驻守护进程，不写无限膨胀的后台日志。
-2. **持久文件句柄、零派生采样** — 前台 `1 Hz` 采样通过持久 FD `pread` 直读内核（`0 fork/s`，独占内存约 `32–38 MiB` USS），窗口失焦自动挂起至 **`0 Hz`**，并在底栏实时坦诚公示自身开销。
-3. **GUI 与 Agent CLI 同构** — 所有诊断能力同时具备键盘优先的 Qt6 Quick 界面与纯 C++ 毫秒级无头命令行（`keel status --json`、`keel who :5432 --json`、`keel top`、`keel silicon`、`keel reclaim --dry-run`），绕过 GUI 初始化即可服务人类终端与 AI Agent，内置 `keel skill install`。
-4. **原生 Hyprland 平铺与 Omarchy 主题实时联动** — 通过 `inotify` 与 Hyprland IPC 实时跟随 Omarchy 深/浅主题、圆角与字号，在满屏（`1280×820`）、50/50 竖分屏（`700×860`）、四分屏（`700×450`）直至 `520×420` 极窄窗下全响应式零溢出。
-5. **实证优先、顺手格物** — 用 Linux **PSI 压力停顿**、**PSS 按比例真实内存**、**Btrfs 写时复制快照感知**取代误导性指标，并内嵌随时按 `I` 唤出的中英双语实时内核原理与等效命令手记。
+**Keel 将六大深度诊断工作流收口进单个 432 KB 的原生 C++20/Qt6 安装包 + 1 个安静顶栏图标（[`fieldnote-ops/keel-bar`](https://github.com/fieldnote-ops/keel-bar)），坚守五条工程铁律：**
+
+1. **关闭即零耗（Zero Background Tax）** — 关闭窗口后后台 **`0 MB` RSS / `0.00%` CPU**，无常驻守护进程，不写无限膨胀的后台日志。
+2. **突破纯 QML 插件的能力天花板** — 原生实现 Linux **PSI 压力停顿**诊断、零权限 + Polkit **`perf`/`bpftrace` 交互式火焰图**、**USB4 480Mbps 与 NVMe PCIe 链路降级审计**、零轮询 **`AF_NETLINK` 热插拔黑匣子**，以及 **Btrfs CoW 感知且锁定保护 Mesa/Qt 着色器缓存** 的安全清源。
+3. **持久文件句柄、零派生采样** — 前台 `1 Hz` 采样通过持久 FD `pread` 直读内核（`0 fork/s`，独占内存约 `32–38 MiB` USS），窗口失焦自动挂起至 **`0 Hz`**，并在底栏实时坦诚公示自身开销。
+4. **GUI 与毫秒级 Agent CLI 同构** — 所有诊断能力均内置纯 C++ 毫秒级无头命令行（`keel status --json`、`keel who :5432 --json`、`keel top`、`keel silicon`、`keel reclaim --dry-run`），绕过 GUI/Wayland 初始化即可服务人类终端与 AI Agent，支持 `keel skill install`。
+5. **原生 Hyprland 平铺、主题联动与活体格物** — 实时跟随 Omarchy 深/浅 `colors.toml` 主题、圆角与字号，适配 `1280×820` 满屏至 `520×420` 极窄窗；`Ctrl+L` 0ms 中英热切，随时按 `I` 唤出上下文内核契约与等效终端命令。
 
 ---
 

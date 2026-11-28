@@ -1,38 +1,40 @@
 <div align="center">
   <img src="share/keel.svg" width="76" height="76" alt="Keel emblem" />
   <h1>Keel · 龙骨</h1>
-  <p><strong>Zero-tax native system steward, entity locator, surgical profiler, peripheral &amp; hotplug governor, Btrfs storage curator, and live OS fieldbook for Omarchy 4.5.</strong></p>
+  <p><strong>Zero-daemon C++20/Qt6 Linux diagnostics workbench for Omarchy 4.5 — PSI pressure stalls, interactive flame-graph profiler (<code>perf</code> / <code>eBPF</code>), port &amp; cgroup tracer, USB4/NVMe link audit, Btrfs-safe reclaim &amp; millisecond JSON CLI for AI agents.</strong></p>
   <p>
     <a href="https://github.com/fieldnote-ops/keel/actions/workflows/ci.yml"><img src="https://github.com/fieldnote-ops/keel/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+    <a href="https://github.com/fieldnote-ops/keel/releases/latest"><img src="https://img.shields.io/github/v/release/fieldnote-ops/keel?color=9ece6a" alt="Latest Release" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License" /></a>
     <img src="https://img.shields.io/badge/C%2B%2B20-Qt6%20Quick-7aa2f7.svg" alt="C++20 Qt6 Quick" />
-    <img src="https://img.shields.io/badge/Omarchy-4.5%20Quattro-9ece6a.svg" alt="Omarchy 4.5" />
+    <img src="https://img.shields.io/badge/When%20Closed-0%20MB%20%C2%B7%200%20Daemon-9ece6a.svg" alt="0 MB When Closed" />
+    <img src="https://img.shields.io/badge/Omarchy-4.5%20Quattro-bb9af7.svg" alt="Omarchy 4.5" />
   </p>
-  <p><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a></p>
+  <p><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a> · <a href="#installation">2-Line Arch Install</a> · <a href="https://github.com/fieldnote-ops/keel-bar">Omarchy Bar Plugin</a></p>
 </div>
 
 ---
 
 <p align="center">
-  <img src="docs/assets/pulse-dark-full.png" alt="Keel 1 · Pulse with live X-Ray Drawer (Tokyo Night)" width="100%" />
+  <img src="docs/assets/hero-en.png" alt="Keel 1 · Pulse (PSI Stalls & 22-Thread Compute Field) and 3 · Trace (Zero-Root Flame Graph & perf/eBPF Profiler)" width="100%" />
 </p>
 
 <p align="center">
-  <img src="docs/assets/pulse-light-split.png" alt="Keel 1 · Pulse in 700x860 Hyprland split (Vellum Light)" width="49%" />
-  <img src="docs/assets/silicon-light-split.png" alt="Keel 4A · Core Silicon in 700x860 Hyprland split (Vellum Light)" width="49%" />
+  <img src="docs/assets/silicon-light-split.png" alt="Keel 4A · Core Silicon — Battery Wear, Power Profiles, Dual NVMe PCIe Link Audit, GPU RC6 & Fans" width="49%" />
+  <img src="docs/assets/atlas-en-light-split.png" alt="Keel 6 · Atlas — Live-Wired Linux Kernel Contract Fieldbook & Reproducible CLI" width="49%" />
 </p>
 
-## Why Keel?
+## Why Keel (Instead of Six Separate Polling Bar Widgets)?
 
-Most Linux "system managers" either run bloated background daemons that burn battery while you are not looking, dump raw `/proc` tables without explaining what is actually stalling your laptop, or offer placebo "RAM booster" buttons that destroy your VFS page cache.
+Most Linux desktop monitors either keep background daemons spinning while you are not looking, force you to stack half a dozen Quickshell polling widgets (one for CPU/RAM, one for ports, one for coredumps, one for disk space, one for drives), or offer placebo "RAM cleaners" that wipe your VFS page cache.
 
-**Keel (`keel` + optional bar widget `io.github.fieldnote-ops.keel`) is built around five non-negotiable engineering constraints:**
+**Keel collapses six deep kernel & hardware diagnostics workflows into one 432 KB native C++20/Qt6 package + one quiet Omarchy bar glyph ([`fieldnote-ops/keel-bar`](https://github.com/fieldnote-ops/keel-bar)), governed by five non-negotiable constraints:**
 
-1. **Zero Background Tax** — `0 MB` RSS and `0.00%` CPU when the window is closed. No always-on daemon, no unbounded logging timers.
-2. **Persistent-FD, Zero-Fork Telemetry** — Active 1 Hz telemetry reads kernel interfaces via persistent file descriptors (`pread`, `0 fork/s`, ~`32–38 MiB` USS), automatically pauses to **`0 Hz`** when unfocused, and displays its own honest live CPU/USS/pread budget in the footer.
-3. **GUI + Agent CLI Isomorphism** — Every diagnostic workflow pairs a keyboard-first Qt6 Quick workbench with a pure-C++ headless CLI (`keel status --json`, `keel who :5432 --json`, `keel top`, `keel silicon`, `keel reclaim --dry-run`) that bypasses Qt/Wayland startup and responds in milliseconds. Ships a bundled agent skill via `keel skill install`.
-4. **Hyprland Tiling & Theme Native** — Live-tracks Omarchy's active theme (`colors.toml` dark & light modes, Hyprland corner rounding, `shell.toml` font scale) and reflows cleanly across fullscreen (`1280×820`), 50/50 split tiles (`700×860`), quarter tiles (`700×450`), and compact panes down to `520×420`.
-5. **Empirical Truth + Live Learning** — Replaces misleading Load Average / `MemFree` folklore with Linux **PSI** (`/proc/pressure/*`), **PSS** (`smaps_rollup`), **Btrfs CoW** awareness, and a live-wired **X-Ray (`I`) & Atlas (`6`)** kernel fieldbook in instant 0 ms bilingual `English` / `中文`.
+1. **Zero Background Tax** — **`0 MB` RSS and `0.00%` CPU** when closed. No resident daemon, no background polling service, no unbounded log growth.
+2. **Capabilities Beyond Pure QML Scripts** — Native Linux **PSI** (`/proc/pressure/*`) stall diagnostics, zero-root + Polkit **`perf`/`bpftrace` interactive flame graphs**, **USB4 480 Mbps & NVMe PCIe link-downgrade auditing**, zero-polling **`AF_NETLINK` udev hotplug flight recorder**, and **Btrfs CoW-aware, shader-cache-safe storage reclamation**.
+3. **Persistent-FD, Zero-Fork Telemetry** — Active 1 Hz telemetry reads kernel interfaces via persistent file descriptors (`pread`, `0 fork/s`, ~`32–38 MiB` USS), automatically suspends to **`0 Hz`** when unfocused, and reports its own live CPU/USS/pread cost in the footer.
+4. **GUI + Millisecond Agent CLI Isomorphism** — Every workflow pairs a keyboard-first Qt6 Quick workbench with a pure-C++ pre-GUI CLI (`keel status --json`, `keel who :5432 --json`, `keel top`, `keel silicon`, `keel reclaim --dry-run`) that bypasses Wayland/Qt startup and ships an AI coding agent skill via `keel skill install`.
+5. **Hyprland Tiling, Theme & Live Learning Native** — Live-tracks Omarchy's active dark/light `colors.toml`, corner radius, and font scale across fullscreen (`1280×820`), 50/50 split (`700×860`), quarter-tile (`700×450`), and compact panes (`520×420`), with instant 0 ms bilingual `English` / `中文` switching and contextual **X-Ray (`I`) & Atlas (`6`)** kernel references.
 
 ---
 
@@ -48,18 +50,20 @@ Most Linux "system managers" either run bloated background daemons that burn bat
 | **`6`** | **Atlas** (`格物`) + **`I` X-Ray** | Six live-wired Linux & Omarchy fieldbook chapters and a global contextual X-Ray drawer (`Live Machine Reading` × `Kernel Contract & Cost` × `Equivalent CLI` × `Operational Thresholds`). |
 
 <details>
-<summary><strong>More Screenshots (Entities · Trace · Peripherals · Reclaim · 520×420 Compact)</strong></summary>
+<summary><strong>More Screenshots (Dark Tokyo Night + Bilingual X-Ray · Entities · Peripherals · Reclaim · 520×420 Compact)</strong></summary>
 <br/>
 <p align="center">
-  <img src="docs/assets/entities-dark-split.png" alt="2 · Entities in 700x860 split" width="49%" />
-  <img src="docs/assets/trace-dark-split.png" alt="3 · Trace Flame Graph in 700x860 split" width="49%" />
+  <img src="docs/assets/pulse-dark-full.png" alt="1 · Pulse + X-Ray Drawer in Tokyo Night Dark (Bilingual zh-CN)" width="100%" />
 </p>
 <p align="center">
+  <img src="docs/assets/entities-dark-split.png" alt="2 · Entities in 700x860 split" width="49%" />
   <img src="docs/assets/peripherals-dark-split.png" alt="4B · Peripherals & udev Hotplug in 700x860 split" width="49%" />
-  <img src="docs/assets/compact-520-light.png" alt="Compact 520x420 ultra-narrow pane" width="49%" />
 </p>
 <p align="center">
   <img src="docs/assets/reclaim-dark-full.png" alt="5 · Reclaim & Disk Lens (1280x820)" width="100%" />
+</p>
+<p align="center">
+  <img src="docs/assets/compact-520-light.png" alt="Compact 520x420 ultra-narrow pane" width="56%" />
 </p>
 </details>
 
