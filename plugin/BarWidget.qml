@@ -30,7 +30,7 @@ BarWidget {
 
   readonly property string runtimePath: {
     var xdg = Quickshell.env("XDG_RUNTIME_DIR")
-    return (xdg && xdg.length > 0 ? xdg : "/tmp") + "/keel/bar.json"
+    return (xdg && xdg.length > 0) ? (xdg + "/keel/bar.json") : ""
   }
 
   Commons.WatchedFile {
@@ -80,10 +80,13 @@ BarWidget {
     probeProc.running = true
   }
 
-  function launchKeel(args) {
+  function launchKeel(page) {
     root.popupOpen = false
-    var cmd = args && args.length > 0 ? ("keel " + args) : "keel"
-    if (root.bar) root.bar.run(cmd)
+    if (!root.bar) return
+    if (page === 2) root.bar.run("keel --page 2")
+    else if (page === 3) root.bar.run("keel --page 3")
+    else if (page === 5) root.bar.run("keel --page 5")
+    else root.bar.run("keel")
   }
 
   Component.onCompleted: {
@@ -102,6 +105,12 @@ BarWidget {
     command: ["keel", "status", "--bar-json"]
     stdout: StdioCollector { id: probeOut; waitForEnd: true }
     stderr: StdioCollector { id: probeErr; waitForEnd: true }
+    onRunningChanged: {
+      if (!running && root.probing) {
+        root.probing = false
+        root.binaryMissing = true
+      }
+    }
     onExited: function(code) {
       root.probing = false
       var raw = String(probeOut.text || "").trim()
@@ -127,7 +136,7 @@ BarWidget {
     activeColor: root.level === "action" ? Commons.Color.urgent : Commons.Color.accent
     onPressed: function(mouseButton) {
       if (mouseButton === Qt.RightButton) {
-        root.launchKeel("")
+        root.launchKeel(0)
       } else {
         root.popupOpen = !root.popupOpen
         if (root.popupOpen) root.refresh()
@@ -270,7 +279,7 @@ BarWidget {
           Button {
             width: parent.width
             text: strings.t("open_workbench")
-            onClicked: root.launchKeel("")
+            onClicked: root.launchKeel(0)
           }
 
           Row {
@@ -280,17 +289,17 @@ BarWidget {
             Button {
               width: Math.floor((parent.width - Style.space(8)) / 3)
               text: strings.t("open_entities")
-              onClicked: root.launchKeel("--page 2")
+              onClicked: root.launchKeel(2)
             }
             Button {
               width: Math.floor((parent.width - Style.space(8)) / 3)
               text: strings.t("open_trace")
-              onClicked: root.launchKeel("--page 3")
+              onClicked: root.launchKeel(3)
             }
             Button {
               width: Math.floor((parent.width - Style.space(8)) / 3)
               text: strings.t("open_reclaim")
-              onClicked: root.launchKeel("--page 5")
+              onClicked: root.launchKeel(5)
             }
           }
         }

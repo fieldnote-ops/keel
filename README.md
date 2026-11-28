@@ -98,13 +98,10 @@ cd packaging
 makepkg -si
 ```
 
-After package installation, optionally enable the bar widget in user-space:
+After package installation, optionally install and enable the companion Omarchy bar widget ([`fieldnote-ops/keel-bar`](https://github.com/fieldnote-ops/keel-bar)) in user-space:
 
 ```bash
-mkdir -p ~/.config/omarchy/plugins/io.github.fieldnote-ops.keel
-cp -a /usr/share/keel/plugin/. ~/.config/omarchy/plugins/io.github.fieldnote-ops.keel/
-omarchy plugin validate ~/.config/omarchy/plugins/io.github.fieldnote-ops.keel
-omarchy plugin enable io.github.fieldnote-ops.keel
+omarchy plugin add https://github.com/fieldnote-ops/keel-bar.git --enable
 ```
 
 ---

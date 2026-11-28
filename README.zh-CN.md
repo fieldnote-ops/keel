@@ -82,6 +82,12 @@ cd packaging
 makepkg -si
 ```
 
+安装完 `keel` 主程序后，可直接通过 Omarchy 官方插件命令安装独立的顶栏插件仓（[`fieldnote-ops/keel-bar`](https://github.com/fieldnote-ops/keel-bar)）：
+
+```bash
+omarchy plugin add https://github.com/fieldnote-ops/keel-bar.git --enable
+```
+
 ---
 
 ## 无头 CLI 与 AI Agent 技能

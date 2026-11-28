@@ -6,7 +6,7 @@
   "author": "fieldnote-ops",
   "license": "MIT",
   "homepage": "https://github.com/fieldnote-ops/keel",
-  "description": "Zero-tax system posture mark and quick popup for Keel (龙骨).",
+  "description": "Zero-tax system posture mark and quick headroom popup for Keel (龙骨).",
   "kinds": ["bar-widget"],
   "entryPoints": {
     "barWidget": "BarWidget.qml"
