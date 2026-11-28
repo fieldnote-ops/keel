@@ -26,7 +26,7 @@ optdepends=(
 )
 install=keel.install
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('6f684c6449bd7074edc86bed4963d07c0f5d54af0dcdd76cb27ea33849d21dce')
+sha256sums=('136101a01e0a8e36a45b95ee381614ee9c6e1688881333ef1333512dadb95daf')
 
 build() {
   cmake -S "${srcdir}/${pkgname}-${pkgver}" -B "${srcdir}/build" \
